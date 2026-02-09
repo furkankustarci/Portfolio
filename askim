@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #ffd1dc;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background: #ff4d79;
+      color: white;
+    }
+
+    #no {
+      background: white;
+      border: 2px solid #ff4d79;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Will you be my Valentine? 💘</h2>
+  <button id="yes" onclick="sayYes()">YES</button>
+  <button id="no" onclick="sayNo()">Are you sure?</button>
+</div>
+
+<script>
+  let noCount = 0;
+  const messages = [
+    "beni sevmiyor musun?",
+    "Hani bebeğindim??",
+    "Ağlarım",
+    "EVETE BAS",
+    "İntihar etcem 💕"
+  ];
+
+  function sayNo() {
+    noCount++;
+
+    let yesBtn = document.getElementById("yes");
+    let noBtn = document.getElementById("no");
+
+    yesBtn.style.transform = `scale(${1 + noCount * 0.2})`;
+
+    let index = Math.min(noCount, messages.length - 1);
+    noBtn.innerText = messages[index];
+  }
+
+  function sayYes() {
+    document.body.innerHTML = `
+      <div class="box">
+        <h1 style="color:#ff4d79">Seni çooooookkkk seviyorummmmm💖</h1>
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
